@@ -1575,7 +1575,7 @@
       if (empty) empty.hidden = true;
       return;
     }
-    var matched = g.all.filter(function (item) {
+    var matched = g.examples ? g.all : g.all.filter(function (item) {
       var hit = false;
       state.settings.keywords.forEach(function (kw) {
         if (matchesNeedle(item, kw)) hit = true;

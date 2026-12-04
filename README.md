@@ -57,6 +57,7 @@
 | CSS 파싱 오류·`[hidden]` 규칙 | `check_css.py` | 오류 0건 |
 | 실제 API 응답 필드 매핑 (live 호출) | `check_api_fields.py` | 74/74 통과 |
 | 로직 단위 테스트 (quickjs 실행) | `run_app_tests.py` | 71/71 통과 |
+| 화면 렌더링 테스트 (가짜 DOM + 픽스처) | `run_ui_tests.py` | 41/41 통과 |
 | 파일 구성·비밀키 미포함·PWA 요소 | `check_pwa.py` | 통과 |
 
 ## 알려진 제약
