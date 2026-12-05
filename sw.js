@@ -1,10 +1,10 @@
 /*
- * 인덕원 대시보드 — sw.js
+ * 일광읍 대시보드 — sw.js
  * 정적 자산 캐시 + 알림 표시. ES2017 이하 문법만 사용한다.
  */
 'use strict';
 
-var CACHE_NAME = 'indukwon-pwa-v1.0.0';
+var CACHE_NAME = 'ilgwang-pwa-v1.1.0';
 var CORE_ASSETS = [
   './',
   './index.html',
@@ -105,7 +105,7 @@ self.addEventListener('message', function (event) {
     return;
   }
   if (data.type === 'SHOW_NOTIFICATION') {
-    var title = data.title || '인덕원 대시보드';
+    var title = data.title || '일광읍 대시보드';
     var options = {
       body: data.body || '',
       icon: data.icon || 'icon.svg',

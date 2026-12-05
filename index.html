@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="인덕원 날씨·미세먼지·뉴스·정부지원사업·AI 비서를 한 화면에 모은 모바일 대시보드">
+<meta name="description" content="부산 기장군 일광읍 날씨·미세먼지·뉴스·정부지원사업·AI 비서를 한 화면에 모은 모바일 대시보드">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="인덕원">
-<title>인덕원 대시보드</title>
+<meta name="apple-mobile-web-app-title" content="일광읍">
+<title>일광읍 대시보드</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -23,7 +23,7 @@
     <div class="brand">
       <span class="brand-mark" aria-hidden="true"></span>
       <div>
-        <h1 id="appTitle">인덕원 대시보드</h1>
+        <h1 id="appTitle">일광읍 대시보드</h1>
         <p class="brand-sub">날씨 · 뉴스 · 지원사업 · AI 비서</p>
       </div>
     </div>
@@ -44,7 +44,7 @@
       <article class="card hero" id="weatherCard">
         <div class="hero-top">
           <div class="hero-main">
-            <p class="eyebrow" id="weatherLocation">인덕원</p>
+            <p class="eyebrow" id="weatherLocation">기장군 일광읍</p>
             <div class="temp-row">
               <span class="weather-icon" id="weatherIcon" aria-hidden="true">☀️</span>
               <span class="temp" id="weatherTemp">--°</span>
@@ -160,7 +160,7 @@
           <button id="govRefreshBtn" class="link-btn" type="button">새로고침</button>
         </div>
         <div class="search-row">
-          <input id="govSearchInput" class="input" type="search" placeholder="지원사업 검색 (예: 월세, 육아휴직)" autocomplete="off" enterkeyhint="search">
+          <input id="govSearchInput" class="input" type="search" placeholder="지원사업 검색 (예: 월세, 기장군, 육아휴직)" autocomplete="off" enterkeyhint="search">
           <button id="govSearchBtn" class="btn btn-primary" type="button">검색</button>
         </div>
         <div class="filter-row">
@@ -200,11 +200,11 @@
           <button class="link-btn" type="button" data-goto="settings">설정으로 이동</button>
         </div>
         <div class="chips quick" id="quickQuestions">
-          <button class="chip quick-q" type="button" data-q="오늘 인덕원 날씨로 뭐 입고 나갈까?">옷차림 추천</button>
+          <button class="chip quick-q" type="button" data-q="오늘 일광읍 날씨로 뭐 입고 나갈까?">옷차림 추천</button>
           <button class="chip quick-q" type="button" data-q="미세먼지 수치 보고 오늘 외출해도 될지 판단해 줘.">외출 판단</button>
           <button class="chip quick-q" type="button" data-q="이번 주 날씨 흐름에서 주의할 점을 알려 줘.">주간 주의사항</button>
           <button class="chip quick-q" type="button" data-q="지금 주요 뉴스 3개를 한 줄씩 요약해 줘.">뉴스 3줄 요약</button>
-          <button class="chip quick-q" type="button" data-q="내 관심 키워드에 맞는 지원사업을 골라 신청 방법까지 정리해 줘.">지원사업 추천</button>
+          <button class="chip quick-q" type="button" data-q="부산 기장군에서 받을 수 있는 지원사업 중 내 관심 키워드에 맞는 것을 골라 신청 방법까지 정리해 줘.">지원사업 추천</button>
         </div>
       </div>
 
@@ -331,7 +331,7 @@
         <div class="card-head"><h2>앱 정보</h2></div>
         <ul class="about-list">
           <li><span>버전</span><strong id="buildInfo">v1.0.0</strong></li>
-          <li><span>위치</span><strong>인덕원 (37.3997, 126.9766)</strong></li>
+          <li><span>위치</span><strong id="locationInfo">부산광역시 기장군 일광읍 (35.2639, 129.2323)</strong></li>
           <li><span>날씨</span><strong id="weatherModeInfo">Open-Meteo (키 없음)</strong></li>
           <li><span>서비스 워커</span><strong id="swStatus">확인 중…</strong></li>
           <li><span>설치</span><strong><button id="installBtn" class="link-btn" type="button" hidden>홈 화면에 추가</button><span id="installStatus">브라우저 메뉴에서 “홈 화면에 추가”를 사용할 수 있습니다.</span></strong></li>

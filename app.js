@@ -1,5 +1,6 @@
 /*
- * 인덕원 대시보드 — app.js
+ * 일광읍 대시보드 — app.js
+ * - 기준 지역: 부산광역시 기장군 일광읍 (35.2639, 129.2323)
  * - 빌드 도구 없이 동작하는 순수 정적 PWA
  * - 문법 수준: ES2017 이하 (객체 전개, 옵셔널 체이닝, null 병합 연산자 사용 금지)
  * - 모든 API 키는 localStorage에만 저장하며 코드에 하드코딩하지 않는다.
@@ -10,12 +11,24 @@
   /* =========================================================
    * 1. 상수 / 기본값
    * =======================================================*/
-  var APP_VERSION = 'v1.0.0';
+  var APP_VERSION = 'v1.1.0';
+  /* 저장 키 이름은 이전 버전과 동일하게 유지한다.
+     브라우저에 이미 저장된 API 키·설정·대화를 그대로 이어 쓰기 위해서다. */
   var STORAGE_SETTINGS = 'indukwon.settings.v1';
   var STORAGE_CHAT = 'indukwon.chat.v1';
   var STORAGE_ALERT_PREFIX = 'indukwon.alertSent.';
 
-  var LOCATION = { name: '인덕원', lat: 37.3997, lon: 126.9766 };
+  /* 기준 지역: 부산광역시 기장군 일광읍
+     - 좌표: 카카오맵 지오코딩 35.2639388886532, 129.232263335522 → 소수 4자리
+     - 기상청 단기예보 격자: LCC 변환 결과 nx 101, ny 78
+     - 에어코리아: sidoName '부산', 최근접 측정소 '기장읍'(기장초등학교 옥상) */
+  var LOCATION = {
+    name: '일광읍',
+    label: '기장군 일광읍',
+    full: '부산광역시 기장군 일광읍',
+    lat: 35.2639,
+    lon: 129.2323
+  };
 
   var DEFAULT_SETTINGS = {
     dataKey: '',
@@ -655,7 +668,9 @@
 
   function pickAirStation(items) {
     if (!Array.isArray(items) || !items.length) return null;
-    var preferred = ['인덕원', '평촌', '관양', '부림', '안양'];
+    /* 일광읍에는 자체 측정소가 없어 인접한 기장읍 측정소를 우선 사용한다.
+       (부산 측정소: 기장읍, 용수리(정관), 좌동, 재송동 …) */
+    var preferred = ['일광', '기장', '용수리', '좌동', '재송동', '광안동'];
     var i;
     var j;
     for (i = 0; i < preferred.length; i += 1) {
@@ -673,7 +688,7 @@
   function loadAirKorea(key) {
     var url = 'https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty' +
       '?serviceKey=' + serviceKeyParam(key) +
-      '&returnType=json&numOfRows=100&pageNo=1&sidoName=' + encodeURIComponent('경기') + '&dataTerm=DAILY&ver=1.3';
+      '&returnType=json&numOfRows=100&pageNo=1&sidoName=' + encodeURIComponent('부산') + '&dataTerm=DAILY&ver=1.3';
     return fetchJSON(url, {}, 20000).then(function (payload) {
       var body = payload && payload.response ? payload.response.body : null;
       if (!body || !Array.isArray(body.items)) throw new Error('에어코리아 응답 형식이 아닙니다.');
@@ -684,7 +699,7 @@
       return {
         pm25: pm25,
         pm10: pm10,
-        station: String(station.stationName || '경기') + ' 측정소',
+        station: String(station.stationName || '부산') + ' 측정소',
         time: station.dataTime || '',
         trend: [],
         trendNote: '에어코리아 실시간 측정값'
@@ -803,7 +818,7 @@
     var cur = w.current || {};
     var info = weatherInfo(cur.code);
 
-    byId('weatherLocation').textContent = LOCATION.name + ' · 지금';
+    byId('weatherLocation').textContent = LOCATION.label + ' · 지금';
     byId('weatherTemp').textContent = (num(cur.temp, null) === null ? '--' : Math.round(cur.temp)) + '°';
     byId('weatherDesc').textContent = info.desc;
     byId('weatherIcon').textContent = info.icon;
@@ -996,7 +1011,7 @@
     if (!fresh.length) return;
 
     var body = fresh.map(function (alert) { return alert.text; }).join(' / ');
-    var title = '인덕원 대시보드 · 오늘의 주의';
+    var title = '일광읍 대시보드 · 오늘의 주의';
     var options = {
       body: body,
       icon: 'icon.svg',
@@ -1598,7 +1613,8 @@
    * =======================================================*/
   function buildSystemPrompt() {
     var lines = [];
-    lines.push('너는 인덕원(경기 안양시 동안구)에 사는 사용자의 생활 비서다. 오늘은 ' + todayLabel() + '이다.');
+    lines.push('너는 ' + LOCATION.full + '에 사는 사용자의 생활 비서다. 오늘은 ' + todayLabel() + '이다.');
+    lines.push('[지역] 기준 지역은 ' + LOCATION.full + '(기상청 격자 nx 101, ny 78 / 에어코리아 부산 기장읍 측정소)이다. 지역을 말할 때는 부산·기장 맥락을 우선한다.');
     lines.push('아래는 지금 앱에 표시된 실제 데이터다. 모르는 값은 "--"로 표시되어 있다. 이 데이터에 없는 내용은 추측하지 말고 확인이 필요하다고 말해라.');
 
     var w = state.weather;
@@ -1653,7 +1669,7 @@
         (state.gov.examples ? ' (예시 데이터이므로 실제 공고 확인 필요)' : ''));
     }
 
-    lines.push('답변 규칙: 한국어로 짧고 실용적으로. 모바일 화면 기준 6줄 이내 권장. 숫자와 단위를 정확히. 의료·법률·금융 판단은 단정하지 말고 전문가 확인을 권한다. 지원사업은 신청 전 공고 원문 확인을 안내한다.');
+    lines.push('답변 규칙: 한국어로 짧고 실용적으로. 모바일 화면 기준 6줄 이내 권장. 숫자와 단위를 정확히. 의료·법률·금융 판단은 단정하지 말고 전문가 확인을 권한다. 지원사업은 부산광역시·기장군 소관 공고를 우선 확인하고, 신청 전 공고 원문 확인을 안내한다.');
     return lines.join('\n');
   }
 
@@ -2217,6 +2233,10 @@
 
     var build = byId('buildInfo');
     if (build) build.textContent = APP_VERSION;
+    var locInfo = byId('locationInfo');
+    if (locInfo) {
+      locInfo.textContent = LOCATION.full + ' (' + LOCATION.lat + ', ' + LOCATION.lon + ')';
+    }
 
     applyTheme(state.settings.theme);
     fillSettingsForm();
@@ -2247,6 +2267,7 @@
   /* 테스트/검증용 (브라우저 동작에는 영향 없음) */
   window.IndukwonApp = {
     init: init,
+    LOCATION: LOCATION,
     setView: setView,
     errorDetailFromPayload: errorDetailFromPayload,
     latLonToGrid: latLonToGrid,
