@@ -1613,8 +1613,9 @@
    * =======================================================*/
   function buildSystemPrompt() {
     var lines = [];
+    var kmaGrid = latLonToGrid(LOCATION.lat, LOCATION.lon);
     lines.push('너는 ' + LOCATION.full + '에 사는 사용자의 생활 비서다. 오늘은 ' + todayLabel() + '이다.');
-    lines.push('[지역] 기준 지역은 ' + LOCATION.full + '(기상청 격자 nx 101, ny 78 / 에어코리아 부산 기장읍 측정소)이다. 지역을 말할 때는 부산·기장 맥락을 우선한다.');
+    lines.push('[지역] 기준 지역은 ' + LOCATION.full + '(기상청 격자 nx ' + kmaGrid.nx + ', ny ' + kmaGrid.ny + ' / 에어코리아 sidoName 부산, 기장읍 측정소)이다. 지역을 말할 때는 부산·기장 맥락을 우선한다.');
     lines.push('아래는 지금 앱에 표시된 실제 데이터다. 모르는 값은 "--"로 표시되어 있다. 이 데이터에 없는 내용은 추측하지 말고 확인이 필요하다고 말해라.');
 
     var w = state.weather;
